@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Contact — LinkdWear</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="LinkdWear logo" width="32" height="32"><span>LinkdWear</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="apparel.html">Apparel</a>
+        <a href="home-living.html">Home & Living</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="contact.html" class="btn small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container narrow">
+        <h1>Contact</h1>
+        <p>Tell us about your idea and we’ll reply with a quick plan + quote.</p>
+      </div>
+    </section>
+    <section>
+      <div class="container grid-2">
+        <div>
+          <h3>Reach out</h3>
+          <p>Email: <a href="mailto:linkdwear@gmail.com">linkdwear@gmail.com</a></p>
+          <p class="tiny">Prefer a form? Use the one on the right.</p>
+        </div>
+        <form class="contact-form" onsubmit="return handleContact(event)">
+          <label> Name <input type="text" name="name" required></label>
+          <label> Email <input type="email" name="email" required></label>
+          <label> What are you making? <textarea name="message" placeholder="Memorial tee with QR to video, business promo hoodie, etc." required></textarea></label>
+          <button class="btn" type="submit">Send</button>
+          <p id="contact-status" class="tiny"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="tiny">© <span id="year"></span> LinkdWear • Scannable apparel & QR experiences</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+
+</body>
+</html>

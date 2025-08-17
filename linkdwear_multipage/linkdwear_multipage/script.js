@@ -1,0 +1,2 @@
+document.getElementById('year').textContent = new Date().getFullYear();
+function handleContact(e){e.preventDefault();const s=document.getElementById('contact-status');if(s){s.textContent="Thanks! Hook this to Formspree, Netlify Forms, or a WordPress form plugin to receive submissions."; } return false;}

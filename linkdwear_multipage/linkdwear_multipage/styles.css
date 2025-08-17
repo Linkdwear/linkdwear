@@ -1,0 +1,152 @@
+/* ===============================
+   LinkdWear — Styles v2 (Dark)
+   =============================== */
+
+/* Design tokens */
+:root{
+  --bg:#0b0c10;          /* page background */
+  --panel:#111218;       /* header/footer panels */
+  --card:#141622;        /* content cards */
+  --text:#e7e9ee;        /* main text */
+  --muted:#aab0bd;       /* secondary text */
+  --accent:#F05454;      /* warm red */
+  --accent-2:#30475E;    /* deep navy */
+  --border:#242634;      /* subtle borders */
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Reset-ish */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+
+/* Base */
+body{
+  font-family: 'Open Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 20% -20%, rgba(240,84,84,.08), transparent 50%),
+    radial-gradient(800px 600px at 120% 0%, rgba(48,71,94,.10), transparent 40%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin:0 0 10px;
+  color:var(--text);
+}
+p{margin:0 0 14px}
+a{color:var(--accent);text-decoration:none}
+.small{font-size:.9rem;opacity:.85}
+.tiny{font-size:.8rem;opacity:.75}
+.center{text-align:center}
+
+/* Container */
+.container{width:min(1100px,92vw);margin:0 auto;padding:48px 0}
+
+/* Header / Nav */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(1.2) blur(10px);
+  background:color-mix(in oklab, var(--bg), transparent 18%);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight:800; color:var(--text);
+}
+.menu{display:flex; gap:18px; align-items:center}
+.menu a{color:var(--text); opacity:.92}
+
+/* Buttons */
+.btn{
+  display:inline-block; padding:14px 20px; border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff; font-weight:700; box-shadow:var(--shadow); border:0;
+  transition:transform .15s ease, opacity .15s ease;
+}
+.btn:hover{transform:translateY(-1px); opacity:.96}
+.btn.ghost{
+  background:transparent; border:1px solid var(--border);
+  color:var(--text); box-shadow:none;
+}
+.btn.small{padding:10px 14px}
+
+/* Hero (works for index.html) */
+.hero{
+  padding:72px 0;
+  background: linear-gradient(180deg, #0b0c10 0%, #0f121a 100%);
+}
+.grid-2{display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr} }
+
+.accent{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* Phone mock + QR placeholder (from template) */
+.hero-card{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{
+  width:260px; height:520px; border:1px solid var(--border); border-radius:24px; padding:18px;
+  background:linear-gradient(180deg,#0f1118,#0b0c10); box-shadow:var(--shadow);
+  margin-inline:auto;
+}
+.qr{
+  aspect-ratio:1/1; width:100%; border-radius:12px;
+  background:repeating-linear-gradient(45deg,#222 0,#222 2px,#1a1b24 2px,#1a1b24 4px);
+  display:grid; place-items:center; position:relative; overflow:hidden;
+}
+.qr::after{
+  content:"QR Preview"; position:absolute; inset:0;
+  display:grid; place-items:center; color:var(--muted); font-weight:700; letter-spacing:.08em;
+}
+
+/* Sections */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+@media (max-width:900px){ .grid-3{grid-template-columns:1fr} }
+
+.gallery .masonry{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.gallery img{width:100%; height:240px; object-fit:cover; border-radius:12px; border:1px solid var(--border)}
+
+.uses .card, .pricing .card, .card.product, .columns .card.link{
+  background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px;
+}
+
+.page-hero{padding:36px 0; border-bottom:1px solid var(--border)}
+.narrow{width:min(800px,92vw); margin:0 auto}
+
+/* Product cards */
+.card.product{overflow:hidden}
+.card.product img{width:100%; height:220px; object-fit:cover; display:block}
+.card.product .p{padding:14px}
+
+/* Forms */
+.contact-form{display:grid; gap:12px}
+.contact-form input, .contact-form textarea{
+  width:100%; padding:12px 14px; border-radius:10px;
+  background:#0f1016; border:1px solid var(--border); color:var(--text);
+}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--border)}
+
+/* Aspect ratio helper (used on landing.html) */
+.ratio::before{content:""; display:block; padding-top:56.25%}
+.ratio > *{position:relative; top:-56.25%}
+
+/* --- Mobile nav fixes (alignment & tap size) --- */
+@media (max-width: 680px){
+  .nav{ flex-wrap:wrap; gap:10px; padding:10px 0; }
+  .brand{ width:100%; justify-content:center; }
+  .menu{
+    width:100%; display:flex; flex-wrap:wrap; justify-content:center;
+    gap:10px; text-align:center;
+  }
+  .menu a, .menu .btn.small{
+    display:inline-block; padding:12px 14px; border-radius:10px; line-height:1.2;
+  }
+}

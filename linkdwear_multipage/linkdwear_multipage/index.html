@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>LinkdWear — Scannable Apparel & QR Experiences</title>
+  <meta name="description" content="Custom apparel and keepsakes with QR codes for memorials, promos, pets, and more.">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/linkdwearlogosquare" alt="LinkdWear logo" width="32" height="32"><span>LinkdWear</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="apparel.html">Apparel</a>
+        <a href="home-living.html">Home & Living</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="contact.html" class="btn small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid-2">
+        <div>
+          <h1 class="accent">Where what you own tells your story.</h1>
+          <p>Create tees, hoodies, mugs, and more with scannable QR codes linking to videos, memorials, menus, and portfolios.</p>
+          <div class="cta-row">
+            <a href="apparel.html" class="btn">Shop Apparel</a>
+            <a href="landing.html?v=https://example.com/video.mp4&title=Memorial+for+Lucy&date=July+6,+2025" class="btn ghost">See QR landing demo</a>
+          </div>
+          <ul class="checks">
+            <li>Memorial tributes with video</li>
+            <li>Business cards you can wear</li>
+            <li>Pet & event highlights</li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <div class="phone"><div class="qr" aria-label="QR demo"></div></div>
+          <p class="small center">Your QR links to a clean, branded landing page.</p>
+        </div>
+      </div>
+    </section>
+    <section class="columns">
+      <div class="container grid-3">
+        <a class="card link" href="apparel.html"><h3>Apparel</h3><p>Tees, hoodies, sweaters</p></a>
+        <a class="card link" href="home-living.html"><h3>Home & Living</h3><p>Mugs, blankets, wall art</p></a>
+        <a class="card link" href="accessories.html"><h3>Accessories</h3><p>Keychains, mouse pads, more</p></a>
+      </div>
+    </section>
+    <section class="gallery">
+      <div class="container">
+        <h2>Featured</h2>
+        <div class="masonry">
+          <img src="assets/prod1.jpg" alt="QR tee example">
+          <img src="assets/prod2.jpg" alt="Hoodie with QR">
+          <img src="assets/prod3.jpg" alt="Memorial mug">
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="tiny">© <span id="year"></span> LinkdWear • Scannable apparel & QR experiences</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+
+</body>
+</html>

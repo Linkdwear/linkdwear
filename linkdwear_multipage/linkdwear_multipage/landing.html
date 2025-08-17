@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>QR Landing — LinkdWear</title>
+  <meta name="description" content="Clean, branded page for your QR: play a video, show notes, and share.">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .landing-hero{padding:48px 0;background:radial-gradient(800px 400px at 10% -10%, rgba(130,228,255,.08), transparent 60%), var(--bg)}
+    .video-wrap{max-width:900px;margin:12px auto;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#0f1016}
+    .meta{max-width:900px;margin:12px auto;padding:0 12px}
+    .share a{margin-right:10px}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="LinkdWear logo" width="32" height="32"><span>LinkdWear</span>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="apparel.html">Apparel</a>
+        <a href="home-living.html">Home & Living</a>
+        <a href="accessories.html">Accessories</a>
+        <a href="contact.html" class="btn small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div class="container narrow center">
+        <h1 id="l-title">Your Scan</h1>
+        <p id="l-date" class="small"></p>
+      </div>
+    </section>
+    <section>
+      <div class="container narrow">
+        <div class="video-wrap" id="video-slot">
+          <div class="ratio"></div>
+        </div>
+        <div class="meta">
+          <p id="l-notes" class="small"></p>
+          <div class="share">
+            <a id="share-link" href="#" class="btn small">Share</a>
+            <a id="open-video" href="#" class="btn small ghost" target="_blank" rel="noopener">Open video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="tiny">© <span id="year"></span> LinkdWear • Scannable apparel & QR experiences</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+
+  <script>
+    const q = new URLSearchParams(location.search);
+    const v = q.get('v') || '';
+    const title = q.get('title') || 'Your Scan';
+    const date = q.get('date') || '';
+    const notes = q.get('notes') || '';
+    const poster = q.get('poster') || 'assets/poster.jpg';
+
+    document.getElementById('l-title').textContent = decodeURIComponent(title);
+    document.getElementById('l-date').textContent = date ? decodeURIComponent(date) : '';
+    document.getElementById('l-notes').textContent = notes ? decodeURIComponent(notes) : '';
+
+    function isYouTube(u){return /youtube.com|youtu.be/.test(u)}
+    function isVimeo(u){return /vimeo.com/.test(u)}
+
+    const ratio = document.querySelector('.ratio');
+    if(/youtube.com|youtu.be/.test(v)){ 
+      let id = v.match(/(?:v=|youtu\.be\/)([\w-]+)/);
+      const vid = id ? id[1] : '';
+      ratio.innerHTML = `<iframe width="100%" height="515" src="https://www.youtube.com/embed/${vid}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    } else if(/vimeo.com/.test(v)){ 
+      let id = v.split('/').pop();
+      ratio.innerHTML = `<iframe src="https://player.vimeo.com/video/${id}" width="100%" height="515" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>`;
+    } else if(v.endsWith('.mp4')){ 
+      ratio.innerHTML = `<video controls poster="${poster}" style="width:100%;height:auto;"><source src="${v}" type="video/mp4"></video>`;
+    } else {
+      ratio.innerHTML = `<div style="padding:24px" class="small">Add ?v=&lt;video-link&gt; to this page URL to embed your video.</div>`;
+    }
+
+    document.getElementById('share-link').onclick = async (e)=>{
+      e.preventDefault();
+      try{await navigator.share({title, text: title, url: location.href});}
+      catch(err){window.prompt("Copy this link:", location.href);}
+    };
+    document.getElementById('open-video').href = v || '#';
+  </script>
+</body>
+</html>
